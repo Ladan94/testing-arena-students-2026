@@ -31,14 +31,20 @@ def test1_invalid_hour():
     with pytest.raises(ValueError):
         parse_time("24:00")
 
-#def test2_invalid_hour():
- #   with pytest.raises(ValueError):
-  #      parse_time("23:59")
 
 
 
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
+
+def test_for_space():
+    assert parse_measurement(" Köln;  14:21 ;21.7 ") == ("Köln", 861, 21.7)
+
+def test_muss_fehler():
+    with pytest.raises(ValueError):
+        parse_measurement(";14:21;21.7")
+   
+
 
 
 def test_filter_by_temperature_regular_values():
